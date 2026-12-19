@@ -16,4 +16,9 @@ public interface HotelRepository extends JpaRepository<RoomEntity,Long> {
     List<RoomEntity> searchAllByPrice(Double price);
 
     List<RoomEntity> searchAllByMaxCap(Long capacity);
+
+    List<RoomEntity> findAllByMaxCapGreaterThanEqualAndRoomTypeAndRoomStatus(Long guestCount,String roomType,String status );
+
+    RoomEntity findByRoomNumberAndRoomStatus(Long roomNum,String status);
+
 }

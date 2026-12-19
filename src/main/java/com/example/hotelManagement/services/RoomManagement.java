@@ -12,7 +12,7 @@ import java.util.List;
 @Transactional
 public class RoomManagement {
 
-    private final HotelRepository hotelRepository;
+     HotelRepository hotelRepository;
 
     public RoomManagement(HotelRepository hotelRepository) {
         this.hotelRepository = hotelRepository;
@@ -32,7 +32,7 @@ public class RoomManagement {
 
 
     }
-    public String deleteRoomByNo(Long roomNo) throws RoomNotFoundException
+    public String deleteRoomByNo(Long roomNo)
     {
        searchByRoomNo(roomNo);
        hotelRepository.deleteByRoomNumber(roomNo);
@@ -46,7 +46,7 @@ public class RoomManagement {
         return hotelRepository.findAll();
 
     }
-    public RoomEntity searchByRoomNo(Long roomNo) throws RoomNotFoundException
+    public RoomEntity searchByRoomNo(Long roomNo)
     {
 
         RoomEntity roomEntity= hotelRepository.searchByRoomNumber(roomNo);
@@ -59,7 +59,7 @@ public class RoomManagement {
         }
     }
 
-    public String updateRoomByRoomNo(Long roomNo,RoomEntity roomEntity)throws RoomNotFoundException
+    public String updateRoomByRoomNo(Long roomNo,RoomEntity roomEntity)
     {
      RoomEntity roomEntity1=  searchByRoomNo(roomNo);
        roomEntity.setRoomID(roomEntity1.getRoomID());
@@ -68,8 +68,7 @@ public class RoomManagement {
 
     }
 
-    public List<RoomEntity> filterRoomByPrice(Double price)throws RoomNotFoundException
-    {
+    public List<RoomEntity> filterRoomByPrice(Double price)   {
        List<RoomEntity> roomEntities=    hotelRepository.searchAllByPrice(price);
         if(roomEntities.isEmpty())
         {
@@ -80,7 +79,7 @@ public class RoomManagement {
         }
     }
 
-    public List<RoomEntity> filterRoomByCap(Long capacity)throws RoomNotFoundException
+    public List<RoomEntity> filterRoomByCap(Long capacity)
     {
 
         List<RoomEntity> roomEntities=    hotelRepository.searchAllByMaxCap(capacity);

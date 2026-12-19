@@ -3,6 +3,7 @@ package com.example.hotelManagement.controller;
 import com.example.hotelManagement.entity.RoomEntity;
 import com.example.hotelManagement.exceptions.RoomNotFoundException;
 import com.example.hotelManagement.services.RoomManagement;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,12 +17,12 @@ public class HotelController {
     }
     RoomManagement roomManagement;
     @PostMapping
-    public String addRoom(@RequestBody RoomEntity roomEntity)
+    public String addRoom(@RequestBody  @Valid RoomEntity roomEntity)
     {
         return roomManagement.addRoom(roomEntity);
     }
     @DeleteMapping("/delete/{roomNo}")
-    public String deleleRoomByNo(@PathVariable  Long roomNo)throws RoomNotFoundException
+    public String deleleRoomByNo(@PathVariable  Long roomNo)
     {
         return roomManagement.deleteRoomByNo(roomNo);
     }
@@ -32,25 +33,24 @@ public class HotelController {
 
     }
     @GetMapping("/search/{roomNo}")
-    public RoomEntity searchRoom(@PathVariable  Long roomNo)throws RoomNotFoundException
+    public RoomEntity searchRoom(@PathVariable  Long roomNo)
     {
         return roomManagement.searchByRoomNo(roomNo);
 
     }
     @PutMapping("/update/{roomNo}")
-    public String updateRoom(@PathVariable Long roomNo,@RequestBody RoomEntity roomEntity) throws RoomNotFoundException
+    public String updateRoom(@PathVariable Long roomNo,@RequestBody RoomEntity roomEntity)
     {
       return    roomManagement.updateRoomByRoomNo(roomNo,roomEntity);
 
     }
     @GetMapping("/price/{price}")
-    public List<RoomEntity> filterRoomByPrice(@PathVariable Double price)throws RoomNotFoundException
+    public List<RoomEntity> filterRoomByPrice(@PathVariable Double price)
     {
         return roomManagement.filterRoomByPrice(price);
     }
     @GetMapping("/capacity/{cap}")
-    public List<RoomEntity>filterRoomByCap(@PathVariable Long cap)throws RoomNotFoundException
-    {
+    public List<RoomEntity>filterRoomByCap(@PathVariable Long cap)    {
         return roomManagement.filterRoomByCap(cap);
     }
 }
